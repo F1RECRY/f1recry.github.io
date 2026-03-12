@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aniket Darade | Automotive Engineer</title>
+
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
   <style>
     * {
       margin: 0;
@@ -200,7 +205,7 @@
 
     .card h3 {
       color: #ffffff;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
       font-size: 22px;
     }
 
@@ -217,12 +222,40 @@
 
     .project-img {
       width: 100%;
-      height: 200px;
+      height: 220px;
       object-fit: cover;
       border-radius: 10px;
-      margin-bottom: 15px;
+      margin-bottom: 16px;
       border: 1px solid #2f2f38;
       background: #111;
+      display: block;
+    }
+
+    .project-list {
+      margin-top: 8px;
+      padding-left: 20px;
+      color: #d0d0d0;
+      font-size: 15px;
+    }
+
+    .project-list li {
+      margin-bottom: 8px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .project-tags span {
+      background: #23232c;
+      border: 1px solid #30303b;
+      padding: 7px 11px;
+      border-radius: 16px;
+      font-size: 12px;
+      color: #dcdcdc;
     }
 
     .skills-list {
@@ -353,7 +386,8 @@
         <div class="hero-buttons">
           <a href="#projects" class="btn btn-primary">View Projects</a>
           <a href="Aniket_Darade_CV.pdf" class="btn btn-secondary" download>Download CV</a>
-          <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          <a href="https://www.linkedin.com/in/yourprofile/" class="btn btn-secondary" target="_blank">LinkedIn</a>
+          <a href="mailto:your_email@example.com" class="btn btn-secondary">Email Me</a>
         </div>
       </div>
 
@@ -366,27 +400,6 @@
       </div>
     </div>
   </header>
-
-  <section>
-    <div class="container">
-      <div class="grid-3">
-        <div class="card">
-          <h4>Core Interest</h4>
-          <p>Powertrain systems, EV development, and mechanical design.</p>
-        </div>
-
-        <div class="card">
-          <h4>Tools</h4>
-          <p>SolidWorks, MATLAB, Ansys, AutoCAD, Fusion 360, HyperMesh.</p>
-        </div>
-
-        <div class="card">
-          <h4>Career Goal</h4>
-          <p>Build a career in automotive engineering and contribute to real vehicle development.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section id="about">
     <div class="container">
@@ -442,42 +455,69 @@
   <section id="projects">
     <div class="container">
       <h2 class="section-title">Projects</h2>
+
       <div class="grid-2">
+
         <div class="card">
           <img src="wankel.jpg" alt="Wankel Rotary Engine Project" class="project-img">
           <h3>Wankel Rotary Engine Performance Study</h3>
-          <p>
-            Studied the thermodynamic performance of a two-stage Wankel rotary engine
-            with focus on efficiency, torque, and power output.
-          </p>
+          <ul class="project-list">
+            <li>Analysed thermodynamic performance of a two-stage Wankel rotary engine</li>
+            <li>Studied efficiency, torque behaviour and combustion characteristics</li>
+            <li>Evaluated factors affecting rotary engine power output</li>
+          </ul>
+          <div class="project-tags">
+            <span>Thermodynamics</span>
+            <span>Engine Analysis</span>
+            <span>Performance Study</span>
+          </div>
         </div>
 
         <div class="card">
-          <img src="ev-project.jpg" alt="EV Project" class="project-img">
+          <img src="ev-project.jpg" alt="Electric Vehicle Project" class="project-img">
           <h3>Electric Vehicle Using Second Life Components</h3>
-          <p>
-            Developed an EV concept using reused components with focus on packaging,
-            thermal management, and system integration.
-          </p>
+          <ul class="project-list">
+            <li>Developed EV concept using reused components</li>
+            <li>Focused on battery integration and packaging</li>
+            <li>Considered thermal management and system layout</li>
+          </ul>
+          <div class="project-tags">
+            <span>EV Design</span>
+            <span>Thermal Management</span>
+            <span>System Integration</span>
+          </div>
         </div>
 
         <div class="card">
           <img src="water-monitoring.jpg" alt="Water Monitoring Project" class="project-img">
           <h3>Industry Effluent Water Monitoring System</h3>
-          <p>
-            Built a monitoring system using sensors and coding to track
-            industrial wastewater parameters.
-          </p>
+          <ul class="project-list">
+            <li>Built a monitoring system for industrial wastewater parameters</li>
+            <li>Used sensors and basic coding logic</li>
+            <li>Designed for environmental monitoring applications</li>
+          </ul>
+          <div class="project-tags">
+            <span>Sensors</span>
+            <span>Monitoring System</span>
+            <span>Embedded Logic</span>
+          </div>
         </div>
 
         <div class="card">
           <img src="formula-student.jpg" alt="Formula Student Project" class="project-img">
           <h3>Formula Student Team Experience</h3>
-          <p>
-            Worked as a powertrain member in an institute-level racing team and gained
-            practical exposure to vehicle development and teamwork.
-          </p>
+          <ul class="project-list">
+            <li>Worked as part of a powertrain team in a student racing project</li>
+            <li>Contributed to vehicle development discussions</li>
+            <li>Gained exposure to motorsport engineering workflow</li>
+          </ul>
+          <div class="project-tags">
+            <span>Powertrain</span>
+            <span>Vehicle Systems</span>
+            <span>Team Engineering</span>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -555,8 +595,8 @@
       <h2 class="section-title">Contact</h2>
       <div class="contact-box">
         <p><strong>Email:</strong> aniketdrd1@gmail.com</p>
-        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/aniket-darade">Aniket Darade</a></p>
-        <p><strong>Location:</strong> Mumbai / UK</p>
+        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/aniket-darade/" target="_blank">Aniket Darade</a></p>
+	<p><strong>Location:</strong> Open to opportunities in the UK and India</p>
         <p><strong>CV:</strong> <a href="Aniket_Darade_CV.pdf" download>Download My CV</a></p>
       </div>
     </div>
