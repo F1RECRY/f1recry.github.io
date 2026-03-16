@@ -33,43 +33,93 @@
       margin: auto;
     }
 
-    nav {
+    /* NAVBAR */
+
+    .navbar {
       background: #15151a;
+      border-bottom: 1px solid #24242b;
       padding: 18px 0;
       position: sticky;
       top: 0;
       z-index: 1000;
-      border-bottom: 1px solid #24242b;
     }
 
-    nav .container {
+    .nav-container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
+      position: relative;
     }
 
-    nav h2 {
+    .logo {
       color: #e63946;
       font-size: 22px;
+      font-weight: bold;
     }
 
-    nav ul {
-      list-style: none;
+    .menu-icon {
+      width: 42px;
+      height: 42px;
       display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid #2f2f38;
+      border-radius: 10px;
+      background: #18181f;
+      transition: 0.2s ease;
+      user-select: none;
     }
 
-    nav a {
-      color: #f5f5f5;
+    .menu-icon:hover {
+      border-color: #e63946;
+    }
+
+    .menu-symbol {
+      font-size: 24px;
+      line-height: 1;
+      color: white;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .menu-icon.active .menu-symbol {
+      transform: rotate(90deg);
+    }
+
+    .nav-menu {
+      position: absolute;
+      top: 58px;
+      right: 0;
+      background: #18181f;
+      width: 240px;
+      padding: 22px;
+      border-radius: 12px;
+      border: 1px solid #2f2f38;
+      list-style: none;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-menu.show {
+      display: flex;
+    }
+
+    .nav-menu a {
+      color: white;
       text-decoration: none;
-      font-size: 15px;
+      font-size: 16px;
     }
 
-    nav a:hover {
+    .nav-menu a:hover {
       color: #e63946;
     }
+
+    /* HERO */
 
     .hero {
       padding: 90px 0 70px;
@@ -159,6 +209,8 @@
       color: #d0d0d0;
     }
 
+    /* SECTIONS */
+
     section {
       padding: 80px 0;
     }
@@ -219,6 +271,8 @@
       color: #d0d0d0;
       font-size: 15px;
     }
+
+    /* PROJECT IMAGES */
 
     .project-image-box {
       width: 100%;
@@ -294,6 +348,8 @@
       color: white;
     }
 
+    /* SKILLS */
+
     .skills-list {
       display: flex;
       flex-wrap: wrap;
@@ -308,6 +364,8 @@
       border-radius: 8px;
       font-size: 14px;
     }
+
+    /* TIMELINE */
 
     .timeline-item {
       background: #18181f;
@@ -327,6 +385,8 @@
       margin-bottom: 10px;
     }
 
+    /* CONTACT */
+
     .contact-box {
       background: #18181f;
       padding: 24px;
@@ -345,6 +405,8 @@
       text-decoration: none;
     }
 
+    /* FOOTER */
+
     footer {
       background: #15151a;
       text-align: center;
@@ -352,6 +414,8 @@
       color: #bdbdbd;
       border-top: 1px solid #24242b;
     }
+
+    /* MODAL */
 
     .modal {
       display: none;
@@ -407,6 +471,8 @@
     .modal-list li {
       margin-bottom: 8px;
     }
+
+    /* SLIDER */
 
     .slider-wrapper {
       position: relative;
@@ -487,6 +553,8 @@
       background: #e63946;
     }
 
+    /* RESPONSIVE */
+
     @media (max-width: 900px) {
       .hero-content,
       .grid-2,
@@ -502,8 +570,8 @@
         font-size: 20px;
       }
 
-      nav .container {
-        gap: 14px;
+      .nav-menu {
+        width: 220px;
       }
 
       .modal-image-box {
@@ -524,10 +592,6 @@
         font-size: 28px;
       }
 
-      nav ul {
-        gap: 10px;
-      }
-
       .modal-image-box {
         height: 240px;
       }
@@ -536,17 +600,22 @@
 </head>
 <body>
 
-  <nav>
-    <div class="container">
-      <h2>Aniket Darade</h2>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#focus">What I Do</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#achievements">Achievements</a></li>
-        <li><a href="#contact">Contact</a></li>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">Aniket Darade</div>
+
+      <div class="menu-icon" id="menuIcon" onclick="toggleMenu()">
+        <span class="menu-symbol" id="menuSymbol">☰</span>
+      </div>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#focus" onclick="closeMenu()">What I Do</a></li>
+        <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+        <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
+        <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+        <li><a href="#achievements" onclick="closeMenu()">Achievements</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -712,7 +781,6 @@
     </div>
   </section>
 
-  <!-- WANKEL MODAL -->
   <div id="wankelModal" class="modal">
     <div class="modal-content">
       <span class="close-btn" onclick="closeModal('wankelModal')">&times;</span>
@@ -738,12 +806,10 @@
             <img src="wankel2.jpg" alt="Wankel project image 2">
           </div>
         </div>
-
         <div class="slider-controls">
           <button class="slider-btn" onclick="prevSlide('wankel')">Prev</button>
           <button class="slider-btn" onclick="nextSlide('wankel')">Next</button>
         </div>
-
         <div class="slider-dots">
           <span class="dot active" onclick="goToSlide('wankel', 0)"></span>
           <span class="dot" onclick="goToSlide('wankel', 1)"></span>
@@ -757,7 +823,6 @@
     </div>
   </div>
 
-  <!-- EV MODAL -->
   <div id="evModal" class="modal">
     <div class="modal-content">
       <span class="close-btn" onclick="closeModal('evModal')">&times;</span>
@@ -783,12 +848,10 @@
             <img src="ev-2.jpg" alt="EV project image 2">
           </div>
         </div>
-
         <div class="slider-controls">
           <button class="slider-btn" onclick="prevSlide('ev')">Prev</button>
           <button class="slider-btn" onclick="nextSlide('ev')">Next</button>
         </div>
-
         <div class="slider-dots">
           <span class="dot active" onclick="goToSlide('ev', 0)"></span>
           <span class="dot" onclick="goToSlide('ev', 1)"></span>
@@ -802,7 +865,6 @@
     </div>
   </div>
 
-  <!-- WATER MODAL -->
   <div id="waterModal" class="modal">
     <div class="modal-content">
       <span class="close-btn" onclick="closeModal('waterModal')">&times;</span>
@@ -828,12 +890,10 @@
             <img src="water-monitoring2.jpg" alt="Water monitoring image 2">
           </div>
         </div>
-
         <div class="slider-controls">
           <button class="slider-btn" onclick="prevSlide('water')">Prev</button>
           <button class="slider-btn" onclick="nextSlide('water')">Next</button>
         </div>
-
         <div class="slider-dots">
           <span class="dot active" onclick="goToSlide('water', 0)"></span>
           <span class="dot" onclick="goToSlide('water', 1)"></span>
@@ -847,7 +907,6 @@
     </div>
   </div>
 
-  <!-- FORMULA MODAL -->
   <div id="formulaModal" class="modal">
     <div class="modal-content">
       <span class="close-btn" onclick="closeModal('formulaModal')">&times;</span>
@@ -873,12 +932,10 @@
             <img src="formula-student2.jpg" alt="Formula Student image 2">
           </div>
         </div>
-
         <div class="slider-controls">
           <button class="slider-btn" onclick="prevSlide('formula')">Prev</button>
           <button class="slider-btn" onclick="nextSlide('formula')">Next</button>
         </div>
-
         <div class="slider-dots">
           <span class="dot active" onclick="goToSlide('formula', 0)"></span>
           <span class="dot" onclick="goToSlide('formula', 1)"></span>
@@ -966,7 +1023,7 @@
       <div class="contact-box">
         <p><strong>Email:</strong> aniketdrd1@gmail.com</p>
         <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/aniket-darade/" target="_blank">Aniket Darade</a></p>
-        <p><strong>Location:</strong> Mumbai, Maharashtra, India</p>
+        <p><strong>Location:</strong>Open to Job roles in the UK and India</p>
         <p><strong>CV:</strong> <a href="Aniket_Darade_CV.pdf" download>Download My CV</a></p>
       </div>
     </div>
@@ -977,6 +1034,43 @@
   </footer>
 
   <script>
+    function toggleMenu() {
+      const menu = document.getElementById("navMenu");
+      const icon = document.getElementById("menuIcon");
+      const symbol = document.getElementById("menuSymbol");
+
+      menu.classList.toggle("show");
+      icon.classList.toggle("active");
+
+      if (menu.classList.contains("show")) {
+        symbol.textContent = "✕";
+      } else {
+        symbol.textContent = "☰";
+      }
+    }
+
+    function closeMenu() {
+      const menu = document.getElementById("navMenu");
+      const icon = document.getElementById("menuIcon");
+      const symbol = document.getElementById("menuSymbol");
+
+      menu.classList.remove("show");
+      icon.classList.remove("active");
+      symbol.textContent = "☰";
+    }
+
+    window.addEventListener("click", function(e) {
+      const menu = document.getElementById("navMenu");
+      const icon = document.getElementById("menuIcon");
+      const symbol = document.getElementById("menuSymbol");
+
+      if (!e.target.closest(".menu-icon") && !e.target.closest(".nav-menu")) {
+        menu.classList.remove("show");
+        icon.classList.remove("active");
+        symbol.textContent = "☰";
+      }
+    });
+
     function openModal(modalId) {
       document.getElementById(modalId).style.display = "block";
     }
