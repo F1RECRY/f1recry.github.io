@@ -194,13 +194,13 @@
       padding: 22px;
       border-radius: 14px;
       border: 1px solid #262631;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-8px);
       border-color: #e63946;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
     }
 
     .card h3 {
@@ -220,15 +220,33 @@
       font-size: 15px;
     }
 
-    .project-img {
+    .project-image-box {
       width: 100%;
-      height: 220px;
-      object-fit: cover;
+      height: 260px;
+      background: #111;
+      border: 1px solid #2f2f38;
       border-radius: 10px;
       margin-bottom: 16px;
-      border: 1px solid #2f2f38;
-      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    .project-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
       display: block;
+      border-radius: 6px;
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover .project-img {
+      transform: scale(1.02);
     }
 
     .project-list {
@@ -256,6 +274,24 @@
       border-radius: 16px;
       font-size: 12px;
       color: #dcdcdc;
+    }
+
+    .detail-btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 16px;
+      background: transparent;
+      border: 1px solid #e63946;
+      color: #e63946;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .detail-btn:hover {
+      background: #e63946;
+      color: white;
     }
 
     .skills-list {
@@ -317,6 +353,140 @@
       border-top: 1px solid #24242b;
     }
 
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 40px 20px;
+    }
+
+    .modal-content {
+      background: #18181f;
+      margin: auto;
+      max-width: 950px;
+      border: 1px solid #262631;
+      border-radius: 16px;
+      padding: 28px;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 20px;
+      font-size: 30px;
+      color: #e63946;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .modal h3 {
+      font-size: 28px;
+      margin-bottom: 16px;
+      color: #ffffff;
+      padding-right: 35px;
+    }
+
+    .modal p {
+      color: #d0d0d0;
+      margin-bottom: 14px;
+    }
+
+    .modal-list {
+      padding-left: 20px;
+      margin-bottom: 16px;
+      color: #d0d0d0;
+    }
+
+    .modal-list li {
+      margin-bottom: 8px;
+    }
+
+    .slider-wrapper {
+      position: relative;
+      margin: 22px 0;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .modal-image-box {
+      width: 100%;
+      height: 420px;
+      background: #111;
+      border: 1px solid #2f2f38;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .modal-image-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .slider-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .slider-btn {
+      background: transparent;
+      border: 1px solid #e63946;
+      color: #e63946;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .slider-btn:hover {
+      background: #e63946;
+      color: white;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #444;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .dot.active {
+      background: #e63946;
+    }
+
     @media (max-width: 900px) {
       .hero-content,
       .grid-2,
@@ -335,6 +505,10 @@
       nav .container {
         gap: 14px;
       }
+
+      .modal-image-box {
+        height: 300px;
+      }
     }
 
     @media (max-width: 600px) {
@@ -352,6 +526,10 @@
 
       nav ul {
         gap: 10px;
+      }
+
+      .modal-image-box {
+        height: 240px;
       }
     }
   </style>
@@ -386,7 +564,7 @@
         <div class="hero-buttons">
           <a href="#projects" class="btn btn-primary">View Projects</a>
           <a href="Aniket_Darade_CV.pdf" class="btn btn-secondary" download>Download CV</a>
-          <a href="https://www.linkedin.com/in/aniket-darade" class="btn btn-secondary" target="_blank">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/aniket-darade/" class="btn btn-secondary" target="_blank">LinkedIn</a>
           <a href="mailto:aniketdrd1@gmail.com" class="btn btn-secondary">Email Me</a>
         </div>
       </div>
@@ -459,7 +637,9 @@
       <div class="grid-2">
 
         <div class="card">
-          <img src="wankel.jpg" alt="Wankel Rotary Engine Project" class="project-img">
+          <div class="project-image-box">
+            <img src="wankel.jpg" alt="Wankel Rotary Engine Project" class="project-img">
+          </div>
           <h3>Wankel Rotary Engine Performance Study</h3>
           <ul class="project-list">
             <li>Analysed thermodynamic performance of a two-stage Wankel rotary engine</li>
@@ -471,10 +651,13 @@
             <span>Engine Analysis</span>
             <span>Performance Study</span>
           </div>
+          <button class="detail-btn" onclick="openModal('wankelModal')">View Details</button>
         </div>
 
         <div class="card">
-          <img src="ev-project.jpg" alt="Electric Vehicle Project" class="project-img">
+          <div class="project-image-box">
+            <img src="front-ev.jpg" alt="Electric Vehicle Project" class="project-img">
+          </div>
           <h3>Electric Vehicle Using Second Life Components</h3>
           <ul class="project-list">
             <li>Developed EV concept using reused components</li>
@@ -486,10 +669,13 @@
             <span>Thermal Management</span>
             <span>System Integration</span>
           </div>
+          <button class="detail-btn" onclick="openModal('evModal')">View Details</button>
         </div>
 
         <div class="card">
-          <img src="water-monitoring.jpg" alt="Water Monitoring Project" class="project-img">
+          <div class="project-image-box">
+            <img src="water-monitoring.jpg" alt="Water Monitoring Project" class="project-img">
+          </div>
           <h3>Industry Effluent Water Monitoring System</h3>
           <ul class="project-list">
             <li>Built a monitoring system for industrial wastewater parameters</li>
@@ -498,13 +684,16 @@
           </ul>
           <div class="project-tags">
             <span>Sensors</span>
-            <span>Monitoring System</span>
+            <span>Monitoring</span>
             <span>Embedded Logic</span>
           </div>
+          <button class="detail-btn" onclick="openModal('waterModal')">View Details</button>
         </div>
 
         <div class="card">
-          <img src="formula-student.jpg" alt="Formula Student Project" class="project-img">
+          <div class="project-image-box">
+            <img src="formula-student.jpg" alt="Formula Student Project" class="project-img">
+          </div>
           <h3>Formula Student Team Experience</h3>
           <ul class="project-list">
             <li>Worked as part of a powertrain team in a student racing project</li>
@@ -516,11 +705,192 @@
             <span>Vehicle Systems</span>
             <span>Team Engineering</span>
           </div>
+          <button class="detail-btn" onclick="openModal('formulaModal')">View Details</button>
         </div>
 
       </div>
     </div>
   </section>
+
+  <!-- WANKEL MODAL -->
+  <div id="wankelModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('wankelModal')">&times;</span>
+      <h3>Wankel Rotary Engine Performance Study</h3>
+      <p>
+        This project focused on analysing the thermodynamic behaviour of a two-stage Wankel rotary engine.
+        The aim was to understand how system configuration and combustion behaviour influence engine performance.
+      </p>
+      <ul class="modal-list">
+        <li>Studied efficiency and torque characteristics</li>
+        <li>Explored factors affecting combustion and output behaviour</li>
+        <li>Evaluated parameters influencing power delivery and thermal response</li>
+      </ul>
+
+      <div class="slider-wrapper" data-slider="wankel">
+        <div class="slide active">
+          <div class="modal-image-box">
+            <img src="wankel.jpg" alt="Wankel project image 1">
+          </div>
+        </div>
+        <div class="slide">
+          <div class="modal-image-box">
+            <img src="wankel2.jpg" alt="Wankel project image 2">
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-btn" onclick="prevSlide('wankel')">Prev</button>
+          <button class="slider-btn" onclick="nextSlide('wankel')">Next</button>
+        </div>
+
+        <div class="slider-dots">
+          <span class="dot active" onclick="goToSlide('wankel', 0)"></span>
+          <span class="dot" onclick="goToSlide('wankel', 1)"></span>
+        </div>
+      </div>
+
+      <p>
+        This project strengthened my understanding of engine efficiency, energy conversion,
+        and powertrain performance analysis.
+      </p>
+    </div>
+  </div>
+
+  <!-- EV MODAL -->
+  <div id="evModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('evModal')">&times;</span>
+      <h3>Electric Vehicle Using Second Life Components</h3>
+      <p>
+        This project explored the design of an electric vehicle using reused components.
+        The goal was to create a practical and cost-effective EV concept with focus on packaging and integration.
+      </p>
+      <ul class="modal-list">
+        <li>Worked on battery and component packaging</li>
+        <li>Considered system layout and integration challenges</li>
+        <li>Analysed thermal management needs for performance and reliability</li>
+      </ul>
+
+      <div class="slider-wrapper" data-slider="ev">
+        <div class="slide active">
+          <div class="modal-image-box">
+            <img src="ev-1.jpg" alt="EV project image 1">
+          </div>
+        </div>
+        <div class="slide">
+          <div class="modal-image-box">
+            <img src="ev-2.jpg" alt="EV project image 2">
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-btn" onclick="prevSlide('ev')">Prev</button>
+          <button class="slider-btn" onclick="nextSlide('ev')">Next</button>
+        </div>
+
+        <div class="slider-dots">
+          <span class="dot active" onclick="goToSlide('ev', 0)"></span>
+          <span class="dot" onclick="goToSlide('ev', 1)"></span>
+        </div>
+      </div>
+
+      <p>
+        This project improved my understanding of practical EV integration
+        and the engineering trade-offs involved in real system design.
+      </p>
+    </div>
+  </div>
+
+  <!-- WATER MODAL -->
+  <div id="waterModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('waterModal')">&times;</span>
+      <h3>Industry Effluent Water Monitoring System</h3>
+      <p>
+        This project involved the development of a monitoring system for industrial wastewater parameters
+        using sensors and coding logic.
+      </p>
+      <ul class="modal-list">
+        <li>Designed a monitoring concept for industrial wastewater tracking</li>
+        <li>Used sensors to collect and monitor key parameters</li>
+        <li>Combined engineering concepts with electronics and coding</li>
+      </ul>
+
+      <div class="slider-wrapper" data-slider="water">
+        <div class="slide active">
+          <div class="modal-image-box">
+            <img src="water-monitoring1.jpg" alt="Water monitoring image 1">
+          </div>
+        </div>
+        <div class="slide">
+          <div class="modal-image-box">
+            <img src="water-monitoring2.jpg" alt="Water monitoring image 2">
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-btn" onclick="prevSlide('water')">Prev</button>
+          <button class="slider-btn" onclick="nextSlide('water')">Next</button>
+        </div>
+
+        <div class="slider-dots">
+          <span class="dot active" onclick="goToSlide('water', 0)"></span>
+          <span class="dot" onclick="goToSlide('water', 1)"></span>
+        </div>
+      </div>
+
+      <p>
+        This project showed my flexibility across multiple domains and my ability
+        to build practical technical solutions.
+      </p>
+    </div>
+  </div>
+
+  <!-- FORMULA MODAL -->
+  <div id="formulaModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('formulaModal')">&times;</span>
+      <h3>Formula Student Team Experience</h3>
+      <p>
+        As part of the powertrain team, I gained exposure to student motorsport engineering
+        and practical vehicle development. This experience helped me understand real project workflow.
+      </p>
+      <ul class="modal-list">
+        <li>Worked within a racing team environment</li>
+        <li>Contributed to powertrain-related discussions and development</li>
+        <li>Gained practical insight into vehicle systems and teamwork</li>
+      </ul>
+
+      <div class="slider-wrapper" data-slider="formula">
+        <div class="slide active">
+          <div class="modal-image-box">
+            <img src="formula-student.jpg" alt="Formula Student image 1">
+          </div>
+        </div>
+        <div class="slide">
+          <div class="modal-image-box">
+            <img src="formula-student2.jpg" alt="Formula Student image 2">
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-btn" onclick="prevSlide('formula')">Prev</button>
+          <button class="slider-btn" onclick="nextSlide('formula')">Next</button>
+        </div>
+
+        <div class="slider-dots">
+          <span class="dot active" onclick="goToSlide('formula', 0)"></span>
+          <span class="dot" onclick="goToSlide('formula', 1)"></span>
+        </div>
+      </div>
+
+      <p>
+        This experience gave me stronger understanding of system integration,
+        practical collaboration, and engineering development in a motorsport setting.
+      </p>
+    </div>
+  </div>
 
   <section id="experience">
     <div class="container">
@@ -595,8 +965,8 @@
       <h2 class="section-title">Contact</h2>
       <div class="contact-box">
         <p><strong>Email:</strong> aniketdrd1@gmail.com</p>
-        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/aniket-darade/" target="_blank">Aniket Darade</a></p>
-	<p><strong>Location:</strong> Open to opportunities in the UK and India</p>
+        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/aniket-darade/" target="_blank">linkedin.com/in/yourprofile</a></p>
+        <p><strong>Location:</strong> Mumbai, Maharashtra, India</p>
         <p><strong>CV:</strong> <a href="Aniket_Darade_CV.pdf" download>Download My CV</a></p>
       </div>
     </div>
@@ -605,6 +975,68 @@
   <footer>
     <p>Designed and built by Aniket Darade | Automotive Engineering Portfolio</p>
   </footer>
+
+  <script>
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = "block";
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      const modals = document.querySelectorAll(".modal");
+      modals.forEach(function(modal) {
+        if (event.target === modal) {
+          modal.style.display = "none";
+        }
+      });
+    };
+
+    const sliderState = {
+      wankel: 0,
+      ev: 0,
+      water: 0,
+      formula: 0
+    };
+
+    function updateSlider(name) {
+      const wrapper = document.querySelector('[data-slider="' + name + '"]');
+      if (!wrapper) return;
+
+      const slides = wrapper.querySelectorAll('.slide');
+      const dots = wrapper.querySelectorAll('.dot');
+      const current = sliderState[name];
+
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === current);
+      });
+
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === current);
+      });
+    }
+
+    function nextSlide(name) {
+      const wrapper = document.querySelector('[data-slider="' + name + '"]');
+      const slides = wrapper.querySelectorAll('.slide');
+      sliderState[name] = (sliderState[name] + 1) % slides.length;
+      updateSlider(name);
+    }
+
+    function prevSlide(name) {
+      const wrapper = document.querySelector('[data-slider="' + name + '"]');
+      const slides = wrapper.querySelectorAll('.slide');
+      sliderState[name] = (sliderState[name] - 1 + slides.length) % slides.length;
+      updateSlider(name);
+    }
+
+    function goToSlide(name, index) {
+      sliderState[name] = index;
+      updateSlider(name);
+    }
+  </script>
 
 </body>
 </html>
